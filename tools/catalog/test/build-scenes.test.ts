@@ -47,5 +47,5 @@ test("build-scenes rejects unknown IDs before rebuilding any selected scene", (t
   assert.equal(valid.status, 0, valid.stderr);
   assert.deepEqual(readdirSync(out).sort(), ["cornell-box.js", "sun-room.js"]);
   assert.equal(readFileSync(existing, "utf8"), "previous bundle");
-  assert.match(readFileSync(join(out, "sun-room.js"), "utf8"), /sun-room.ts$/);
+  assert.equal(readFileSync(join(out, "sun-room.js"), "utf8"), join(root, "scenes", "sun-room.ts"));
 });
